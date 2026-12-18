@@ -34,6 +34,9 @@ WAIVED_DETECTORS = {
     # upstream 3.1.0 moved boasts to §18 and dropped it here
     ('ACT', '16', 'sales language',
      '\\b(boasts|nestled|in the heart of|breathtaking|must-visit|renowned|diverse array|groundbreaking|exemplifies|commitment to)\\b'): 'upstream 3.1.0 moved boasts to §18 and dropped it here',
+    # a label ending in a colon stays ACT; a bold claim ending in a full stop moves to CHECK, as it can be a deliberate label in a scanned list
+    ('ACT', '19', 'bold label list item',
+     '^\\s*[-*+]\\s+\\*\\*[^*]+:?\\*\\*:?'): 'a label ending in a colon stays ACT; a bold claim ending in a full stop moves to CHECK, as it can be a deliberate label in a scanned list',
 }
 
 # Phrases that must stay covered at the stated tier, whatever the table looks

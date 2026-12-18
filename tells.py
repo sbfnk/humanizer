@@ -66,7 +66,10 @@ PATTERNS = [
     ("ACT", "18", "avoiding is/are/has", r"\bboasts\b"),
 
     # D. Formatting by rule
-    ("ACT", "19", "bold label list item", r"^\s*[-*+]\s+\*\*[^*]+:?\*\*:?"),
+    ## A label ending in a colon is the template tell. A bold claim ending in a
+    ## full stop can be a deliberate label in a scanned list, so it is only checked.
+    ("ACT", "19", "bold label list item", r"^\s*[-*+]\s+\*\*[^*]+(:\*\*|\*\*:)"),
+    ("CHECK", "19", "bold label list item (keep in a scanned list)", r"^\s*[-*+]\s+\*\*[^*]+[^*:]\*\*(?!:)"),
     ("ACT", "20", "emoji/arrow decoration", "[\U0001F300-\U0001FAFF→✅❌⚠]"),
 
     # E. Leftovers

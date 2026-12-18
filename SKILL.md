@@ -13,7 +13,7 @@ description: |
   where the field has a term.
 license: MIT
 metadata:
-  version: "4.0.0+sbfnk.3"
+  version: "4.0.0+sbfnk.4"
 ---
 
 # Humanizer: remove AI writing patterns
@@ -389,6 +389,8 @@ Templates and visual editors also produce clean formatting. The tell is decorati
 ### 19. Bold as decoration
 
 **Problem:** Words are bolded without a reason, and vertical lists give every item a bold label and a colon. Remove the bold. Turn a labeled list into prose when the labels carry no information of their own.
+
+Keep the labels in a long list that readers scan by its labels, such as the main points of a specification, where each label is a short claim of its own ending in a full stop. Labels ending in a colon, or repeating a word from the bullet, are still the tell.
 
 **Before:**
 > It blends **OKRs (Objectives and Key Results)**, **KPIs (Key Performance Indicators)**, and visual strategy tools such as the **Business Model Canvas (BMC)** and **Balanced Scorecard (BSC)**.
