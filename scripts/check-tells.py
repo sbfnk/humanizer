@@ -44,6 +44,8 @@ WAIVED_DETECTORS = {
 # detector added since that reference, and a waived rewrite is only a human
 # assertion that coverage moved. These assert it directly. Add a row whenever a
 # fix restores coverage, so the fix cannot be undone quietly.
+# A tier written as "=CHECK" must match exactly, for a row that guards a
+# phrase from being reported at a higher tier.
 FIXTURES = [
     ("The gallery boasts three thousand square feet.", "ACT", "boasts"),
     ("A plan fostering closer ties.", "CHECK", "fostering"),
@@ -60,7 +62,7 @@ FIXTURES = [
     ("- **Performance:** it improved.", "ACT", "bold label ending in a colon"),
     ("- **Performance** performance is good.", "ACT", "bold label with no full stop"),
     ("- **A** text", "ACT", "one-character bold label"),
-    ("- **Store what the code uses.** Methods read fields.", "CHECK", "bold claim ending in a full stop"),
+    ("- **Store what the code uses.** Methods read fields.", "=CHECK", "bold claim ending in a full stop"),
     ("- **Performance.** Performance is good.", "ACT", "full-stop bold label repeated in its bullet"),
     ("### Which sampler to use", "ACT", "question heading with a word before the infinitive"),
     ("## What happens to each case", "ACT", "question heading with 'to' before a determiner"),
@@ -124,10 +126,12 @@ def main():
     for text, want, what in FIXTURES:
         tiers = [t for t, _k, _l, rx in here.PATTERNS if re.search(rx, text, re.I)]
         got = max(tiers, key=lambda t: TIER_RANK[t]) if tiers else None
+        exact = want is not None and want.startswith("=")
+        want = want.lstrip("=") if want else want
         if want is None:
             print(f"  {'not covered' if got is None else 'COVERED ' + got:14} {what}"
                   + ("" if got is None else "  <- expected no coverage"))
-        elif got is None or TIER_RANK[got] < TIER_RANK[want]:
+        elif got is None or TIER_RANK[got] < TIER_RANK[want] or (exact and got != want):
             failures.append(f"{what!r} should be covered at {want}, got {got}")
             print(f"  FAILED   {what}: expected {want}, got {got or 'nothing'}")
         else:
