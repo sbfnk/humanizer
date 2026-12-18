@@ -34,9 +34,9 @@ WAIVED_DETECTORS = {
     # upstream 3.1.0 moved boasts to §18 and dropped it here
     ('ACT', '16', 'sales language',
      '\\b(boasts|nestled|in the heart of|breathtaking|must-visit|renowned|diverse array|groundbreaking|exemplifies|commitment to)\\b'): 'upstream 3.1.0 moved boasts to §18 and dropped it here',
-    # a label ending in a colon stays ACT; a bold claim ending in a full stop moves to CHECK, as it can be a deliberate label in a scanned list
+    # a bold claim ending in a full stop moves to CHECK, as it can be a deliberate label in a scanned list; every other bold label stays ACT
     ('ACT', '19', 'bold label list item',
-     '^\\s*[-*+]\\s+\\*\\*[^*]+:?\\*\\*:?'): 'a label ending in a colon stays ACT; a bold claim ending in a full stop moves to CHECK, as it can be a deliberate label in a scanned list',
+     '^\\s*[-*+]\\s+\\*\\*[^*]+:?\\*\\*:?'): 'a bold claim ending in a full stop moves to CHECK, as it can be a deliberate label in a scanned list; every other bold label stays ACT',
 }
 
 # Phrases that must stay covered at the stated tier, whatever the table looks
@@ -57,6 +57,10 @@ FIXTURES = [
     ("### Which tool do I need?", "ACT", "question heading ending in ?"),
     ("## How to install", "ACT", "question heading with an infinitive"),
     ("## How-to guides", None, "a compound noun, not a question"),
+    ("- **Performance:** it improved.", "ACT", "bold label ending in a colon"),
+    ("- **Performance** performance is good.", "ACT", "bold label with no full stop"),
+    ("- **A** text", "ACT", "one-character bold label"),
+    ("- **Store what the code uses.** Methods read fields.", "CHECK", "bold claim ending in a full stop"),
     ("### Which sampler to use", "ACT", "question heading with a word before the infinitive"),
     ("## What happens to each case", "ACT", "question heading with 'to' before a determiner"),
     ("## What happens to them", "ACT", "question heading with 'to' before a pronoun"),

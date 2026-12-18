@@ -2,7 +2,7 @@
 
 ## 4.0.0+sbfnk.4
 
-- §19 keeps bold labels in a long list that readers scan by its labels, where each label is a short claim ending in a full stop. `tells.py` still reports a label ending in a colon as an ACT hit, and lists a bold claim ending in a full stop as a CHECK candidate.
+- §19 keeps bold labels in a long list that readers scan by its labels, where each label is a short claim ending in a full stop. `tells.py` lists a bold claim ending in a full stop as a CHECK candidate and still reports every other bold label as an ACT hit.
 
 ## 4.0.0+sbfnk.3
 
