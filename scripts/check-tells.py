@@ -34,6 +34,9 @@ WAIVED_DETECTORS = {
     # upstream 3.1.0 moved boasts to §18 and dropped it here
     ('ACT', '16', 'sales language',
      '\\b(boasts|nestled|in the heart of|breathtaking|must-visit|renowned|diverse array|groundbreaking|exemplifies|commitment to)\\b'): 'upstream 3.1.0 moved boasts to §18 and dropped it here',
+    # a bold claim ending in a full stop moves to CHECK, as it can be a deliberate label in a scanned list; every other bold label stays ACT
+    ('ACT', '19', 'bold label list item',
+     '^\\s*[-*+]\\s+\\*\\*[^*]+:?\\*\\*:?'): 'a bold claim ending in a full stop moves to CHECK, as it can be a deliberate label in a scanned list; every other bold label stays ACT',
 }
 
 # Phrases that must stay covered at the stated tier, whatever the table looks
@@ -41,6 +44,8 @@ WAIVED_DETECTORS = {
 # detector added since that reference, and a waived rewrite is only a human
 # assertion that coverage moved. These assert it directly. Add a row whenever a
 # fix restores coverage, so the fix cannot be undone quietly.
+# A tier written as "=CHECK" must match exactly, for a row that guards a
+# phrase from being reported at a higher tier.
 FIXTURES = [
     ("The gallery boasts three thousand square feet.", "ACT", "boasts"),
     ("A plan fostering closer ties.", "CHECK", "fostering"),
@@ -54,6 +59,11 @@ FIXTURES = [
     ("### Which tool do I need?", "ACT", "question heading ending in ?"),
     ("## How to install", "ACT", "question heading with an infinitive"),
     ("## How-to guides", None, "a compound noun, not a question"),
+    ("- **Performance:** it improved.", "ACT", "bold label ending in a colon"),
+    ("- **Performance** performance is good.", "ACT", "bold label with no full stop"),
+    ("- **A** text", "ACT", "one-character bold label"),
+    ("- **Store what the code uses.** Methods read fields.", "=CHECK", "bold claim ending in a full stop"),
+    ("- **The model fits the data.** The fit is checked weekly.", "=CHECK", "full-stop bold claim sharing a word with its bullet"),
     ("### Which sampler to use", "ACT", "question heading with a word before the infinitive"),
     ("## What happens to each case", "ACT", "question heading with 'to' before a determiner"),
     ("## What happens to them", "ACT", "question heading with 'to' before a pronoun"),
@@ -116,10 +126,12 @@ def main():
     for text, want, what in FIXTURES:
         tiers = [t for t, _k, _l, rx in here.PATTERNS if re.search(rx, text, re.I)]
         got = max(tiers, key=lambda t: TIER_RANK[t]) if tiers else None
+        exact = want is not None and want.startswith("=")
+        want = want.lstrip("=") if want else want
         if want is None:
             print(f"  {'not covered' if got is None else 'COVERED ' + got:14} {what}"
                   + ("" if got is None else "  <- expected no coverage"))
-        elif got is None or TIER_RANK[got] < TIER_RANK[want]:
+        elif got is None or TIER_RANK[got] < TIER_RANK[want] or (exact and got != want):
             failures.append(f"{what!r} should be covered at {want}, got {got}")
             print(f"  FAILED   {what}: expected {want}, got {got or 'nothing'}")
         else:

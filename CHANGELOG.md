@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.0+sbfnk.4
+
+- §19 keeps bold labels in a long list that readers scan by its labels, where each label is a short claim ending in a full stop. `tells.py` lists a bold claim ending in a full stop as a CHECK candidate and still reports every other bold label as an ACT hit.
+
 ## 4.0.0+sbfnk.3
 
 - Merged upstream's changes since 4.0.0, listed under Unreleased below, taking its wording wherever it conflicted with this fork. Its steps 1 to 4 replace the fork's; the fork's steps 5 to 7 and the paragraph limiting added detail follow them unchanged. The fork's own install command and its note that patterns 27 to 41 are local stay. Upstream reworded §13's problem and example, so `scripts/check-upstream-merge.py` now pins the merged §13, which keeps the fork's added watch phrase.
