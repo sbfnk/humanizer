@@ -70,8 +70,6 @@ PATTERNS = [
     ## list, so it is only checked. Every other bold label stays the template tell.
     ("ACT", "19", "bold label list item", r"^\s*[-*+]\s+\*\*[^*]*[^*.]\*\*"),
     ("CHECK", "19", "bold label list item (keep in a scanned list)", r"^\s*[-*+]\s+\*\*[^*]+\.\*\*"),
-    ## A full-stop label that repeats a word of its bullet is still the template tell.
-    ("ACT", "19", "bold label repeated in its bullet", r"^\s*[-*+]\s+\*\*(\w+)[^*]*\.\*\*.*\b\1\b"),
     ("ACT", "20", "emoji/arrow decoration", "[\U0001F300-\U0001FAFF→✅❌⚠]"),
 
     # E. Leftovers

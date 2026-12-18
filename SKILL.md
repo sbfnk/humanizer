@@ -390,7 +390,7 @@ Templates and visual editors also produce clean formatting. The tell is decorati
 
 **Problem:** Words are bolded without a reason, and vertical lists give every item a bold label and a colon. Remove the bold. Turn a labeled list into prose when the labels carry no information of their own.
 
-Keep the labels in a long list that readers scan by its labels, such as the main points of a specification, where each label is a short claim of its own ending in a full stop. Labels ending in a colon, or repeating a word from the bullet, are still the tell.
+Keep the labels in a long list that readers scan by its labels, such as the main points of a specification, where each label is a short claim of its own ending in a full stop. Labels ending in a colon are still the tell. `tells.py` lists a full-stop label as a CHECK candidate; drop its bold when the label only repeats what the bullet says.
 
 **Before:**
 > It blends **OKRs (Objectives and Key Results)**, **KPIs (Key Performance Indicators)**, and visual strategy tools such as the **Business Model Canvas (BMC)** and **Balanced Scorecard (BSC)**.
