@@ -61,6 +61,7 @@ FIXTURES = [
     ("- **Performance** performance is good.", "ACT", "bold label with no full stop"),
     ("- **A** text", "ACT", "one-character bold label"),
     ("- **Store what the code uses.** Methods read fields.", "CHECK", "bold claim ending in a full stop"),
+    ("- **Performance.** Performance is good.", "ACT", "full-stop bold label repeated in its bullet"),
     ("### Which sampler to use", "ACT", "question heading with a word before the infinitive"),
     ("## What happens to each case", "ACT", "question heading with 'to' before a determiner"),
     ("## What happens to them", "ACT", "question heading with 'to' before a pronoun"),
